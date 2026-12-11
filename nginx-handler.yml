@@ -1,0 +1,21 @@
+---
+- name: "Module 2 - Handlers Redemarrer SI SEULEMENT si necessaire"
+  hosts: webservers
+  become: yes
+
+  tasks: 
+    - name: "Modifier la page d'accueil"
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        content: |
+          <h1>Nouvelle version - Handler test</h1> 
+          <p>Serveur : {{ inventory_hostname }}</p>
+        mode: '0644'
+      notify: "Redémarrer Nginx"
+    
+  handlers:
+    - name: "Redémarrer Nginx"
+      ansible.builtin.service:
+        name: nginx
+        state: restarted
+     

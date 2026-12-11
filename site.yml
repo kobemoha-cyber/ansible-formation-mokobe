@@ -1,0 +1,32 @@
+---
+- name: "Appliquer la configuration de base a tous les serveurs "
+  hosts: all
+  become: yes
+
+  roles:
+     - common
+
+- name: "Déployer les serveurs web"
+  hosts: webservers
+  become: yes
+  roles: 
+     - webserver
+
+- name: "Déployer le serveur de base de données"
+  hosts: dbservers
+  become: yes
+  roles:
+     - database
+
+
+- name: "Installer Docker sur les serveurs Web"
+  hosts: webservers
+  become: yes
+  roles:
+     - geerlingguy.docker
+
+- name: "Déployer l'application Python avec Docker"
+  hosts: webservers
+  become: yes
+  roles:
+     - app

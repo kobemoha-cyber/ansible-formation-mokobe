@@ -1,0 +1,26 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/webserver
+- name: "Installer Nginx"
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name: "Déployer la page HTML depuis un template"
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    mode: '0644'
+  notify: "Redémarrer Nginx"
+
+- name: "Démarrer et activer Nginx"
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: yes
+
+- name: "Ouvrir le pare-feu pour Nginx"
+  ansible.builtin.ufw:
+    rule: allow
+    name: Nginx Full

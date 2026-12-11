@@ -1,0 +1,18 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/database
+- name: "1. Installer PostgreSQL"
+  ansible.builtin.apt:
+    name: postgresql
+    state: present
+    update_cache: yes
+- name: "2. Démarrer et activer PostgreSQL"
+  ansible.builtin.service:
+    name: postgresql
+    state: started
+    enabled: yes
+
+
+
+
+

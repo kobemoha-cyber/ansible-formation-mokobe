@@ -1,0 +1,28 @@
+  #SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/app
+- name: "1. Copier les fichiers de l'application"
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: /opt/mon-app/
+    mode: '0644'
+  loop:
+        - app.py
+        - Dockerfile
+
+- name: "2. Construire l'image Docker"
+  community.docker.docker_image:
+    name: mon-app-mokobe
+    build:
+      path: /opt/mon-app
+    source: build
+    state: present
+
+- name: "3. Lancer le conteneur"
+  community.docker.docker_container:
+    name: mon-app
+    image: mon-app-mokobe
+    state: started
+    restart_policy: always
+    ports:
+            - "5000:5000"

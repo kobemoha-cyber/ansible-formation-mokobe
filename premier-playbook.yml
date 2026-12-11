@@ -1,0 +1,24 @@
+---
+- name: "Module 2 - Mon premier Playbook - Configuration de base"
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: "1. Créer l'utilisateur devops"
+      ansible.builtin.user:
+        name: devops
+        state: present
+        shell: /bin/bash
+        create_home: yes
+
+    - name: "2. Créer le dossier du projet"
+      ansible.builtin.file:
+        path: /opt/mon-projet
+        state: directory
+        mode: '0755'
+
+    - name: "3. Déployer le fichier de bienvenue"
+      ansible.builtin.copy:
+        src: ~/ansible-lab/bienvenue.txt
+        dest: /opt/mon-projet/bienvenue.txt
+        mode: '0644'

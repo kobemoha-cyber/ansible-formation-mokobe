@@ -1,0 +1,32 @@
+---
+- name: "Module 2 - Deployer un serveur Web avec variables"
+  hosts: webservers
+  become: yes
+
+
+  vars: 
+    mon_message: "Bienvenue - Formation Ansible Mokobe"
+
+  tasks:
+    - name: "1. Installer nginx"
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: "2. Créer une page HTML personnalisée"
+      ansible.builtin.copy: 
+        dest: /var/www/html/index.html
+        content: | 
+          <h1>{{mon_message}}</h1>
+          <p>serveur : {{ inventory_hostname}}</p> 
+          <p> IP : {{ ansible_host}}</p>
+          <p> OS : {{ ansible_distribution}} {{ ansible_distribution_version}}</p>
+        mode: '0644'
+
+    - name: "3. Demarrer et activer au demarrage"
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: yes
+

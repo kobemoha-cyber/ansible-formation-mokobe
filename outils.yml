@@ -1,0 +1,23 @@
+---
+- name: "Module 2 - Installer plusieurs outils avec une boucle"
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: "Loop - Installer plusieurs paquets en une seule tache"
+      ansible.builtin.apt:   
+        name: "{{ item }}"
+        state: present
+      loop:
+            - htop
+            - curl
+            - git
+            - tree
+            - vim
+
+    - name: "Condition When - Créer un fichier spécial uniquement sur Web1"
+      ansible.builtin.copy: 
+        dest: /opt/mon-projet/je-suis-web1.txt
+        content: " Je suis le serveur principal"
+        mode: '0644'
+      when: inventory_hostname == "web1"
