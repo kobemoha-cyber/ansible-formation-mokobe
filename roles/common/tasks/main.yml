@@ -1,6 +1,11 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # tasks file for roles/common
+- name: "0. Synchroniser l'heure avec NTP (évite l'erreur Release file not valid yet)"
+  ansible.builtin.command:
+    cmd: timedatectl set-ntp true
+  changed_when: false
+
 - name: "1. Mettre à jour tous les parquets"
   ansible.builtin.apt:
     update_cache: yes
@@ -15,6 +20,7 @@
        - git
        - curl
        - ufw
+       - fail2ban
 
 - name: "3. Créer l'utilisateur devops"
   ansible.builtin.user:
@@ -27,3 +33,9 @@
     rule: allow
     name: OpenSSH
   notify: "Activer UFW"
+
+- name: "5. Démarrer et activer Fail2Ban"
+  ansible.builtin.service:
+    name: fail2ban
+    state: started
+    enabled: yes
