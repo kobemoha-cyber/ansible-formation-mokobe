@@ -1,0 +1,26 @@
+---
+- name: "Vérifier que l'infrastructure est en place"
+  hosts: all
+  tasks:
+    - name: "Vérifier que Nginx tourne (sur web)"
+      ansible.builtin.command:
+        cmd: systemctl is-active nginx
+      when: inventory_hostname in groups['webservers']
+      changed_when: false
+
+    - name: "Vérifier que PostgreSQL tourne (sur db)"
+      ansible.builtin.command:
+        cmd: systemctl is-active postgresql
+      when: inventory_hostname in groups['dbservers']
+      changed_when: false
+
+    - name: "Vérifier que Docker tourne (sur web)"
+      ansible.builtin.command:
+        cmd: systemctl is-active docker
+      when: inventory_hostname in groups['webservers']
+      changed_when: false
+
+    - name: "Vérifier que Fail2Ban tourne (sur tous)"
+      ansible.builtin.command:
+        cmd: systemctl is-active fail2ban
+      changed_when: false 
