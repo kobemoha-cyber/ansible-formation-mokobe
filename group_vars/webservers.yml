@@ -1,0 +1,8 @@
+---
+# Variables pour le groupe webservers : web1 + web2
+
+nginx_port: 80
+app_port: 5000
+app_name: mon-app
+app_image: mon-app-mokobe
+app_version: "1.0"
