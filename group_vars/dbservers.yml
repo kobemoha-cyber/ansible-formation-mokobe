@@ -1,0 +1,7 @@
+---
+# Variables pour le groupe dbservers : db1
+
+db_name: mokobe_db
+db_user: mokobe_user
+db_port: 5432
+postgres_version: "16"
