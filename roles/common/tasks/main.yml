@@ -6,21 +6,22 @@
     cmd: timedatectl set-ntp true
   changed_when: false
 
-- name: "1. Mettre à jour tous les parquets"
+- name: "1. Mettre à jour tous les paquets"
   ansible.builtin.apt:
     update_cache: yes
     upgrade: dist
 
-- name: "2. installer le outils de base"
+- name: "2. Installer les outils de base"
   ansible.builtin.apt:
     name: "{{ item }}"
     state: present
   loop:
-       - htop
-       - git
-       - curl
-       - ufw
-       - fail2ban
+    - htop
+    - git
+    - curl
+    - ufw
+    - fail2ban
+    - acl
 
 - name: "3. Créer l'utilisateur devops"
   ansible.builtin.user:
