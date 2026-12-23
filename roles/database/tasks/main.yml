@@ -3,15 +3,35 @@
 # tasks file for roles/database
 - name: "1. Installer PostgreSQL"
   ansible.builtin.apt:
-    name: postgresql
+    name: 
+         - postgresql
+         - python3-psycopg2
+         - acl
     state: present
     update_cache: yes
+
 - name: "2. Démarrer et activer PostgreSQL"
   ansible.builtin.service:
     name: postgresql
     state: started
     enabled: yes
 
+- name: "3. Créer l'utilisateur PostgreSQL avec le mot de passe Vault"
+  community.postgresql.postgresql_user:
+    name: "{{ db_user }}"
+    password: "{{ db_password }}"
+    state: present
+  become: yes
+  become_user: postgres
+  no_log: true
+
+- name: "4. Créer la base de données"
+  community.postgresql.postgresql_db:
+    name: "{{ db_name }}"
+    owner: "{{ db_user }}"
+    state: present
+  become: yes
+  become_user: postgres
 
 
 
